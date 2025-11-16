@@ -1,0 +1,354 @@
+/* Updated: 2025-11-13T19:02:56.212Z */
+/* Updated: 2025-11-13T16:58:09.128Z */
+/* Updated: 2025-11-13T12:42:14.830Z */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Use Ubuntu as the project's default sans font (used by Tailwind via --font-geist-sans) */
+  --font-geist-sans: 'Ubuntu', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.20 0.02 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.85 0.15 95);
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.96 0.01 0);
+  --muted-foreground: oklch(0.5 0 0);
+  --accent: oklch(0.85 0.15 95);
+  --accent-foreground: oklch(0.15 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.9 0.01 0);
+  --input: oklch(0.9 0.01 0);
+  --ring: oklch(0.85 0.15 95);
+  --chart-1: oklch(0.85 0.15 95);
+  --chart-2: oklch(0.20 0.02 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.7 0 0);
+  --chart-5: oklch(0.3 0 0);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.20 0.02 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.96 0.01 0);
+  --sidebar-accent-foreground: oklch(0.15 0 0);
+  --sidebar-border: oklch(0.9 0.01 0);
+  --sidebar-ring: oklch(0.85 0.15 95);
+  
+  /* Corporate brand colors - Black and Yellow */
+  --corporate-primary: oklch(0.20 0.02 0);
+  --corporate-secondary: oklch(0.85 0.15 95);
+  --corporate-accent: oklch(0.30 0.02 0);
+}
+
+.dark {
+  --background: oklch(0.15 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.18 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.18 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.85 0.15 95);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.85 0.15 95);
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.85 0.15 95);
+  --accent-foreground: oklch(0.15 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.85 0.15 95);
+  --chart-1: oklch(0.85 0.15 95);
+  --chart-2: oklch(0.98 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.7 0 0);
+  --chart-5: oklch(0.3 0 0);
+  --sidebar: oklch(0.18 0 0);
+  --sidebar-foreground: oklch(0.98 0 0);
+  --sidebar-primary: oklch(0.85 0.15 95);
+  --sidebar-primary-foreground: oklch(0.15 0 0);
+  --sidebar-accent: oklch(0.25 0 0);
+  --sidebar-accent-foreground: oklch(0.98 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.85 0.15 95);
+  
+  /* Corporate brand colors for dark mode */
+  --corporate-primary: oklch(0.20 0.02 0);
+  --corporate-secondary: oklch(0.85 0.15 95);
+  --corporate-accent: oklch(0.30 0.02 0);
+}
+
+@layer base {
+  * {
+    /* preserve existing utility behavior; when compiled, Tailwind will apply the base utilities */
+    /* (leave as-is so PostCSS/Tailwind processes it) */
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* ensure body uses the Ubuntu variable */
+    font-family: var(--font-geist-sans);
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
+
+/* --- Custom header & hero styles added for INZOZI redesign --- */
+
+:root {
+  --primary-color: #990000;
+  --primary-dark: #7a0000;
+  --primary-light: #b30000;
+  --accent-color: #d4af37;
+  --text-dark: #333333;
+  --text-light: #666666;
+  --background-white: #ffffff;
+  --header-offset: 4.25rem; /* reduced to reflect smaller header */
+}
+
+.main-header {
+  padding: 0.3rem 0; /* reduced top/bottom padding to decrease space above text */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+.main-header.scrolled {
+  padding: 0.2rem 0; /* compact when scrolled */
+  background: var(--primary-color);
+  box-shadow: 0 6px 30px rgba(0,0,0,0.12);
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* add left padding to account for the absolutely positioned logo */
+  padding: 0 1rem 0 6.5rem;
+  height: 2.6rem; /* ensures vertical centering */
+}
+
+.logo h1, .logo {
+  color: white;
+  font-size: 1.6rem; /* restored size */
+  line-height: 1;
+}
+
+.logo-brand { font-weight: 800; }
+.logo-sub { font-weight: 400; opacity: 0.95; }
+
+/* Position the site wordmark flush to the left edge of the viewport */
+.logo-left {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: var(--header-offset);
+  display: flex;
+  align-items: center;
+  padding-left: 0.75rem; /* small inset from the viewport edge */
+  z-index: 1100;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem; /* restored size */
+  transition: all 0.2s ease;
+  padding: 0.4rem 0;
+  position: relative;
+}
+
+.main-nav a.active,
+.main-nav a:hover {
+  color: var(--accent-color);
+}
+
+.main-nav a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-color);
+}
+
+.quote-btn {
+  background: var(--accent-color);
+  color: var(--primary-dark);
+  border: none;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: white;
+  margin: 3px 0;
+  transition: 0.2s;
+}
+
+.hero-section {
+  min-height: 40vh; /* slightly reduced */
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 50%, var(--primary-light) 100%);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 0;
+  /* pull hero up so it visually continues behind fixed header */
+  margin-top: calc(-1 * var(--header-offset));
+  padding-top: calc(var(--header-offset) + 1.5rem);
+}
+
+.hero-container { width: 90%; max-width: 1200px; margin: 0 auto; z-index: 2 }
+.hero-content { max-width: 800px; padding: 2rem 0; text-align: center }
+.hero-content h1 { font-size: 2.2rem; font-weight: 700; line-height: 1.2; margin-bottom: 1rem }
+.hero-subtitle { font-size: 1.05rem; opacity: 0.9; max-width: 600px; margin: 0 auto }
+
+/* Mobile nav behaviour */
+@media (max-width: 768px) {
+  .menu-toggle { display: flex }
+  .main-nav { position: fixed; top: 0; right: -100%; height: 100vh; width: 260px; background: var(--primary-color); transition: right 0.25s ease; padding: 1.5rem; box-shadow: -5px 0 15px rgba(0,0,0,0.08) }
+  .main-nav.nav-open { right: 0 }
+  .main-nav ul { flex-direction: column; gap: 1rem }
+  /* On mobile, collapse left padding so logo and nav fit */
+  .header-container { padding-left: 1rem }
+  .logo-left { padding-left: 0.5rem }
+}
+
+/* Coming soon section basic styles (used by anchor) */
+.coming-soon-section { padding: 4rem 0 3rem; background: var(--background-white); display: flex; align-items: center; justify-content: center; min-height: 30vh }
+
+/* small utility container used above */
+.container { width: 90%; max-width: 1200px; margin: 0 auto }
+
+/* End custom header/hero */
+
+/* Mini top strip inside header */
+.mini-top {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2px 1rem; /* reduced top padding */
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.95);
+}
+.mini-top .mini-left {
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* Make sure header content doesn't overlap the mini-top */
+.main-header .header-container { margin-top: 0 }
+
+/* Prevent fixed header from covering page content */
+.with-header { padding-top: var(--header-offset); }
+
+@media (max-width: 768px) {
+  .with-header { padding-top: calc(var(--header-offset) + 1rem); }
+}
+
+/* Logo pattern background for About/Who We Are section */
+.logo-pattern-bg {
+  background-image: url('/images/Inzozi-grayscale.png');
+  background-repeat: repeat;
+  background-size: 200px auto;
+  background-attachment: fixed;
+  position: relative;
+}
+
+.logo-pattern-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.97);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.logo-pattern-bg > * {
+  position: relative;
+  z-index: 1;
+}
